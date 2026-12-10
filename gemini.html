@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini demo – Google Gemini API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Portfolio</a>
+    <nav class="subnav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="map.html">Map</a>
+      <a href="gemini.html" aria-current="page">Gemini</a>
+    </nav>
+  </header>
+
+  <main id="main" class="tool-main">
+    <h1>Gemini demo</h1>
+    <p class="lead">Send a prompt to Google’s Gemini API straight from this static page. Each visitor uses their <strong>own</strong> API key.</p>
+
+    <div class="notice warn">
+      <strong>Never put your key in the code or in the repository.</strong>
+      Everything on GitHub Pages is public, so anyone could copy it. Paste your key below instead: it stays in your browser and goes only to Google.
+      Create a free key in <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a>.
+    </div>
+
+    <form id="g-form" class="form wide">
+      <label for="g-key">Gemini API key</label>
+      <input id="g-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your key here">
+
+      <label class="check"><input id="g-remember" type="checkbox"> Remember the key until I close this tab</label>
+
+      <label for="g-model">Model</label>
+      <div class="row">
+        <input id="g-model" list="g-models" value="gemini-flash-latest" autocomplete="off" spellcheck="false">
+        <datalist id="g-models"></datalist>
+        <button class="btn" type="button" id="g-list">List models</button>
+      </div>
+      <p class="form-note">Model names change over time. If you see a “not found” error, press <em>List models</em> and choose a current one.</p>
+
+      <label for="g-prompt">Prompt</label>
+      <textarea id="g-prompt" rows="5">Explain what GitHub Pages is to a beginner in three short sentences.</textarea>
+
+      <button class="btn btn-primary" type="submit" id="g-send">Send to Gemini</button>
+    </form>
+
+    <p id="g-status" class="status-line" role="status"></p>
+    <pre id="g-out" class="out" aria-live="polite" hidden></pre>
+  </main>
+
+  <script src="js/gemini.js"></script>
+</body>
+</html>

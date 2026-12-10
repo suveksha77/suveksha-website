@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- OpenStreetMap tile servers REQUIRE a Referer header. This makes sure the browser sends one. -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Map demo – OpenStreetMap API</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Leaflet: pinned version, loaded over https from a CDN -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Portfolio</a>
+    <nav class="subnav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="map.html" aria-current="page">Map</a>
+      <a href="gemini.html">Gemini</a>
+    </nav>
+  </header>
+
+  <main id="main" class="tool-main">
+    <h1>Map demo</h1>
+    <p class="lead">Search any place with the OpenStreetMap geocoder (Nominatim), click the map to read coordinates, or load sample places from a JSON file.</p>
+
+    <div id="file-warning" class="notice warn" hidden>
+      <strong>You opened this page from your disk (file://).</strong>
+      OpenStreetMap blocks map tiles that arrive without a Referer header, and <code>fetch()</code> of local JSON files is blocked too.
+      Open the folder with the VS Code <em>Live Server</em> extension, or use the published GitHub Pages address.
+    </div>
+
+    <form id="search-form" class="inline-form" role="search">
+      <label class="sr-only" for="q">Search for a place</label>
+      <input id="q" type="search" placeholder="e.g. Busan Tower" autocomplete="off" required>
+      <button class="btn btn-primary" type="submit">Search</button>
+      <button class="btn" type="button" id="locate">Use my location</button>
+      <button class="btn" type="button" id="load-places">Load sample places</button>
+    </form>
+
+    <p id="map-status" class="status-line" role="status"></p>
+    <ul id="results" class="results"></ul>
+    <div id="map" class="map-box" role="region" aria-label="Interactive map"></div>
+    <p class="small-print">Map data © OpenStreetMap contributors. Search by Nominatim. Public servers are shared: no auto-complete, one search per second at most.</p>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/map.js"></script>
+</body>
+</html>

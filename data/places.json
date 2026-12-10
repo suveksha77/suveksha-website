@@ -1,0 +1,6 @@
+[
+  { "name": "Eiffel Tower, Paris",        "lat": 48.8584, "lng": 2.2945,   "note": "Built 1889" },
+  { "name": "Sydney Opera House",         "lat": -33.8568, "lng": 151.2153, "note": "Opened 1973" },
+  { "name": "Gyeongbokgung Palace, Seoul","lat": 37.5796, "lng": 126.9770, "note": "Founded 1395" },
+  { "name": "Statue of Liberty, New York","lat": 40.6892, "lng": -74.0445, "note": "Dedicated 1886" }
+]

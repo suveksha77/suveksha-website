@@ -166,3 +166,26 @@ main, .site-footer { max-width: 1100px; margin-inline: auto; padding-inline: cla
   .pulse { animation: none; }
   .btn:hover { transform: none; }
 }
+
+/* ===== Extra pages: map.html and gemini.html ===== */
+.subnav { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-left: auto; }
+.subnav a { color: var(--ink); text-decoration: none; padding: 0.25rem 0; border-bottom: 2px solid transparent; }
+.subnav a:hover, .subnav a[aria-current="page"] { border-bottom-color: var(--highlight); }
+.tool-main { padding-block: clamp(2rem, 6vw, 4rem); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.notice { max-width: 70ch; margin: 0 0 1.5rem; padding: 0.9rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); }
+.notice.warn { border-left-color: #e0a100; }
+.inline-form { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.75rem; }
+.inline-form input { flex: 1 1 14rem; padding: 0.7rem 0.9rem; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius); }
+.status-line { min-height: 1.6em; color: var(--muted); }
+.results { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.4rem; max-width: 70ch; }
+.results button { width: 100%; text-align: left; padding: 0.55rem 0.8rem; font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }
+.results button:hover { border-color: var(--accent); }
+.map-box { height: clamp(320px, 60vh, 560px); border: 1.5px solid var(--ink); border-radius: var(--radius); z-index: 0; }
+.small-print { color: var(--muted); font-size: 0.88rem; margin-top: 0.75rem; }
+.form.wide { max-width: 720px; }
+.form .row { display: flex; gap: 0.6rem; }
+.form .row input { flex: 1; }
+.form .check { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; margin-top: 0; }
+.form .check input { width: auto; }
+.out { max-width: 720px; margin: 1rem 0 0; padding: 1rem 1.2rem; white-space: pre-wrap; word-wrap: break-word; font: 0.98rem/1.6 var(--font-body); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
